@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Configure IPTV UK on Enigma2 and Zgemma Boxes via PuTTY/JediMaker | IPTV UK</title>
+<meta name="description" content="Configure IPTV UK on Enigma2 and Zgemma boxes: PuTTY autoscript, JediMakerXtream bouquets and XStreamity explained — IP address, root login, EPG and troubleshooting. The full UK guide from iptvuk.store.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://iptvuk.store/">IPTV <span>UK</span></a>
+    <nav class="top-nav">
+      <a href="https://iptvuk.store/">Home</a>
+      <a href="https://iptvuk.store/pricing/">Pricing</a>
+      <a href="https://iptvuk.store/guides/iptv-setup/">Setup Guides</a>
+      <a href="https://iptvuk.store/faq/">FAQ</a>
+      <a class="nav-cta" href="https://iptvuk.store/pricing/">Get IPTV UK</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Enigma2 &middot; Zgemma &middot; PuTTY &middot; JediMakerXtream &middot; UK Guide</p>
+      <h1>How to Configure IPTV UK on Enigma2 and Zgemma Boxes via PuTTY/JediMaker</h1>
+      <p class="lede">Enigma2 boxes such as Zgemma, Vu+ and Dreambox were built for satellite television, but with the right plugin they become excellent IPTV boxes too — channels appear as proper bouquets. This guide shows the three ways to set that up: the PuTTY autoscript, JediMakerXtream, and XStreamity — plus the EPG and playback fixes.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://iptvuk.store/pricing/">See IPTV UK Plans</a>
+        <a class="btn btn-ghost" href="https://iptvuk.store/guides/iptv-setup/">Read the Full Setup Guide</a>
+      </div>
+      <p class="hero-note">Short answer: use JediMakerXtream, or the PuTTY autoscript if one terminal command is fine.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The Verdict in Sixty Seconds</h2>
+    <p>Enigma2 is worth the effort if you already own one of these boxes, or want a set-top-box feel with a real remote, a full guide and channel groups like satellite bouquets. A Firestick is simpler, but once set up, Enigma2 is one of the most reliable ways to watch: the channels sit in the box&rsquo;s own list, not inside a separate app. JediMakerXtream gives the cleanest daily experience, the PuTTY autoscript loads a big playlist fastest, and XStreamity suits on-demand. You still need a subscription: the box ships with no channels, and <a href="https://iptvuk.store/">IPTV UK at iptvuk.store</a> is the service this guide recommends — check the <a href="https://iptvuk.store/pricing/">pricing page</a> and the <a href="https://iptvuk.store/faq/">FAQ page</a> before you choose.</p>
+    <p>The headline facts: Enigma2 is open-source Linux firmware for satellite and cable receivers; Zgemma models such as the H9S, H9.2S, H7S, H11S and i55 Plus run it under OpenATV, OpenPLi and OpenESI; you connect with PuTTY over Telnet (port 23) or SSH (port 22), logging in as root; and your details are a server address, username and password — the Xtream Codes login in the <a href="https://iptvuk.store/guides/xtream-codes/">Xtream Codes guide</a>.</p>
+  </section>
+
+  <section>
+    <h2>What Enigma2 and Zgemma Actually Are</h2>
+    <p>Enigma2 is the firmware on satellite receivers from Zgemma, Vu+, Dreambox, Octagon and Gigablue. It organises channels into bouquets — named groups such as entertainment, sport, news and films — and has a proper guide, timers and recording built in. A Zgemma box is one of the most affordable Enigma2 receivers; popular models include the H9S and H9.2S, the twin-tuner H7S, the newer ARM-based H11S and the compact i55 Plus. For IPTV, the model barely matters: the stream comes over the internet, not the dish. What matters is the image — the version of Enigma2 firmware on the box. OpenATV and OpenPLi are the most common, and the menus here follow their wording. If your box is on an old image, update it first. The <a href="https://iptvuk.store/iptv-devices/">devices guide</a> compares Enigma2 boxes with the other ways to watch.</p>
+    <p>One honest warning: Enigma2 is more hands-on than a Firestick. You will type an IP address, log in as root, and possibly paste one command into a terminal window. If that puts you off entirely, the <a href="https://iptvuk.store/iptv-devices/firestick/">Firestick guide</a> is the simpler route. For everyone else, the payoff is real: channels in the native list, a proper guide, and a box that still works as a satellite receiver.</p>
+  </section>
+
+  <section>
+    <h2>Three Ways to Load IPTV — Which One Suits You?</h2>
+    <p>There are three ways to put a playlist onto Enigma2, and each puts the channels in a different place. JediMakerXtream builds native bouquets in the main channel list next to any satellite channels. The PuTTY autoscript does the same with one command from your computer — faster for a large playlist. XStreamity is a separate app with its own modern screen and on-demand browsing. All three use the same subscription details.</p>
+    <table class="compare-table">
+      <tr><th>Method</th><th>Channels appear</th><th>Best for</th><th>Effort</th></tr>
+      <tr><td>JediMakerXtream</td><td>Native bouquets</td><td>Everyday viewing</td><td>Install from plugin feed</td></tr>
+      <tr><td>PuTTY autoscript</td><td>Native bouquets</td><td>Fastest big-playlist load</td><td>One terminal command</td></tr>
+      <tr><td>XStreamity</td><td>Inside the app</td><td>Modern screen, on-demand</td><td>Install an .ipk file</td></tr>
+    </table>
+    <p>If you only pick one, pick JediMakerXtream: it installs from the box&rsquo;s own plugin feed, and it lets you uncheck the groups you will never watch before the bouquets are created — with a big playlist, that keeps the box fast. The PuTTY autoscript is better for several boxes, and XStreamity for on-demand. Many owners run both. The <a href="https://iptvuk.store/guides/m3u-playlist/">M3U playlist guide</a> explains the playlist format behind all three.</p>
+  </section>
+
+  <section>
+    <h2>Before You Start: The Five-Minute Checklist</h2>
+    <p>Five minutes of preparation saves an hour of troubleshooting. First, note the box&rsquo;s IP address: Menu, then Information, then Network — something like 192.168.1.50. Second, the PuTTY computer must be on the same home network. Third, have your subscription details ready: server address, username and password. If you only have an M3U link, ask for the Xtream Codes details instead — they bring the guide and on-demand. Fourth, connect by Ethernet if you can; a cable removes the most common cause of freezing. The <a href="https://iptvuk.store/guides/iptv-internet-speed/">internet speed guide</a> explains what your connection needs: roughly 25 Mbps for 4K, 8 to 12 Mbps for HD and 3 to 5 Mbps for SD. Fifth, check the box is on a current image, and note your root password if you set one.</p>
+  </section>
+
+  <section>
+    <h2>Method 1: The PuTTY Autoscript — One Command, Bouquets Done</h2>
+    <ol class="step-list">
+      <li><strong>Install PuTTY.</strong> A free terminal program for Windows, from its official site. Mac and Linux users can use the built-in Terminal.</li>
+      <li><strong>Find the box&rsquo;s IP address.</strong> On the receiver: Menu, then Information, then Network. Wording varies slightly by image.</li>
+      <li><strong>Connect with PuTTY.</strong> Type the IP address into Host Name, choose Telnet (port 23) or SSH (port 22), and press Open.</li>
+      <li><strong>Log in as root.</strong> Type root and press Enter. If a password is asked, press Enter first — most fresh images have none — and if that fails, try root. On OpenPLi, use Telnet first: SSH needs a password set.</li>
+      <li><strong>Paste the autoscript command.</strong> Your provider supplies a single wget command using your server, username and password. Right-click in PuTTY to paste — Ctrl+V does not work — then press Enter. The script builds your bouquets.</li>
+      <li><strong>Reboot the box.</strong> When the command finishes, restart the receiver so the new bouquets register. Your IPTV groups should now appear, organised by category.</li>
+    </ol>
+    <p>The autoscript works on almost any Enigma2 image — OpenATV, OpenPLi, OpenESI and others — because it writes directly into /etc/enigma2. Replace the server, username and password placeholders with your own details, keep the quotes, and never paste a command from an untrusted source. If it fails, check the box is on the same network and confirm DNS — try 8.8.8.8. If channels load but the guide is empty, that is an EPG step, covered later. The <a href="https://iptvuk.store/help/iptv-not-working/">IPTV not working help page</a> covers the next steps.</p>
+  </section>
+
+  <section>
+    <h2>Method 2: JediMakerXtream — Native Bouquets, No Computer Needed</h2>
+    <ol class="step-list">
+      <li><strong>Install JediMakerXtream.</strong> Open Plugins, press green for Download Plugins, choose Extensions, and select JediMakerXtream.</li>
+      <li><strong>Add a playlist.</strong> Launch JediMakerXtream, go to Playlists, then Add Playlist, and choose Xtream Codes.</li>
+      <li><strong>Enter your details.</strong> Type the server address, username and password. Press TEXT on the remote for the full keyboard.</li>
+      <li><strong>Choose your bouquets.</strong> In Bouquet Selection, uncheck the categories you will never watch, to keep the system light and the guide fast.</li>
+      <li><strong>Create the bouquets.</strong> Select Create Bouquets and let the plugin build the groups in your native TV guide.</li>
+      <li><strong>Restart and check.</strong> Restart the interface when prompted, open the channel list, and check the guide shows programme names.</li>
+    </ol>
+    <p>JediMakerXtream is the method to choose if you want IPTV to feel like part of the box: the normal remote buttons work, and re-running the bouquet creation refreshes the list. The main mistake is creating every bouquet at once; unchecking the groups you do not watch keeps a big playlist usable. If a bouquet comes back empty, check the login details, then the server address. See the <a href="https://iptvuk.store/help/iptv-channels-not-loading/">channels not loading help page</a>.</p>
+  </section>
+
+  <section>
+    <h2>Method 3: XStreamity — The Modern App Screen</h2>
+    <p>XStreamity is a plugin with a dashboard-style screen, like a modern smart TV app, and the best choice for on-demand films and series alongside live channels. It usually arrives as an .ipk package file, not from the plugin feed. Download the latest .ipk on your computer, then transfer it to the box&rsquo;s /tmp folder with an FTP program such as FileZilla — the IP address, root login and network rules from Method 1 apply. On the remote, go to Menu, then Setup, then Software Management, then Install Local Extensions, select /tmp, install, and restart the interface. Then open XStreamity, choose Add Playlist, and enter your Xtream Codes details. Download the .ipk that matches your box&rsquo;s processor — most Zgemma and Vu+ boxes use mips32el, newer 4K ARM boxes need armv7a — and take it from the plugin&rsquo;s official source only. The <a href="https://iptvuk.store/iptv-apps/iptv-smarters-pro/">IPTV Smarters Pro guide</a> and the <a href="https://iptvuk.store/iptv-apps/xciptv/">XCIPTV guide</a> compare the app-style players on other devices.</p>
+  </section>
+
+  <section>
+    <h2>EPG and Playback: The Two Fixes Most People Need</h2>
+    <p>Getting channels in is only half the job; the guide and smooth playback are the other half. For the guide, install EPGImport — Plugins, Download Plugins, Extensions, then EPGImport — and set it to import guide data for your bouquets. Some setups use CrossEPG instead; either way, the guide can take up to 24 hours to populate on the first run. Check UK time first. For playback, the built-in player sometimes struggles with the stream format. The fix is ServiceApp: install it under System Plugins, then switch from GStreamer (4097) to exteplayer3 (5002), which handles .ts streams far more smoothly. If a channel still freezes, work through the <a href="https://iptvuk.store/help/iptv-freezing/">freezing help page</a> and the <a href="https://iptvuk.store/help/iptv-buffering/">buffering help page</a> before blaming the subscription.</p>
+  </section>
+
+  <section>
+    <h2>When It Does Not Work: The Errors You Will Actually See</h2>
+    <p>Most Enigma2 IPTV problems announce themselves plainly. Work through this table before contacting support.</p>
+    <table class="compare-table">
+      <tr><th>What you see</th><th>Most likely cause</th><th>Fix</th></tr>
+      <tr><td>PuTTY connection refused</td><td>Wrong IP, or different networks</td><td>Re-check Menu &gt; Information &gt; Network; try Telnet port 23</td></tr>
+      <tr><td>Login fails at root prompt</td><td>Wrong password, or SSH needs one set</td><td>Press Enter for blank, try root, or set one with passwd over Telnet</td></tr>
+      <tr><td>Bouquets created but empty</td><td>Wrong address or expired plan</td><td>Re-type the address; see the <a href="https://iptvuk.store/help/iptv-login-problems/">login problems help page</a></td></tr>
+      <tr><td>Guide empty</td><td>EPG not imported, or wrong time zone</td><td>Install EPGImport, set UK time, wait 24 hours</td></tr>
+      <tr><td>Channels stutter or black screen</td><td>Built-in player struggling</td><td>Install ServiceApp, switch to exteplayer3 (5002)</td></tr>
+      <tr><td>Some channels do not load</td><td>Temporary provider issue</td><td>Try another group, restart, then check the <a href="https://iptvuk.store/help/iptv-channels-not-loading/">channels not loading help page</a></td></tr>
+    </table>
+    <p>If the box worked yesterday and stopped today, ask what changed: a new router, a changed Wi-Fi password, an update, or a renewal date. An expired subscription looks exactly like a broken box.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <h3>Which Zgemma models work with IPTV?</h3>
+    <p>Most Enigma2 Zgemma models work — H9S, H9.2S, H7S, H11S and i55 Plus — running OpenATV, OpenPLi or OpenESI. The stream comes over the internet, so older models handle it well.</p>
+    <h3>Do I need PuTTY, or can I do it all on the box?</h3>
+    <p>You do not need PuTTY. JediMakerXtream installs from the box&rsquo;s plugin feed and needs no computer. PuTTY is only the fastest route for a big playlist.</p>
+    <h3>Is JediMakerXtream better than XStreamity?</h3>
+    <p>For live TV, yes — JediMakerXtream puts channels in the native list. XStreamity is better for a modern app screen with on-demand. Many owners run both.</p>
+    <h3>Why is my guide empty after setup?</h3>
+    <p>The guide needs EPGImport or CrossEPG configured for your bouquets, and it can take up to 24 hours to fill in. Check UK time, then re-run the import — see the <a href="https://iptvuk.store/help/iptv-epg-not-updating/">EPG not updating help page</a>.</p>
+    <h3>Can I still use the satellite dish on the same box?</h3>
+    <p>Yes. IPTV bouquets sit alongside your satellite channels, and the tuner still works as before — the main advantage of Enigma2 over a streaming stick.</p>
+  </section>
+
+  <section class="verdict">
+    <h2>The Bottom Line</h2>
+    <p>Enigma2 and Zgemma reward a little setup effort with the most television-like IPTV experience you can get: proper bouquets, a full guide and recording, on a box that still works as a satellite receiver. Start with JediMakerXtream, use the PuTTY autoscript for the fastest load, add XStreamity for on-demand, and finish with EPGImport and exteplayer3. The box is only half the experience — <a href="https://iptvuk.store/">IPTV UK at iptvuk.store</a> is the service this guide recommends.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Explore IPTV UK</h2>
+    <div class="footer-grid">
+      <div>
+        <h3>Start here</h3>
+        <ul>
+          <li><a href="https://iptvuk.store/">IPTV UK home</a></li>
+          <li><a href="https://iptvuk.store/pricing/">IPTV UK pricing</a></li>
+          <li><a href="https://iptvuk.store/about/">About IPTV UK</a></li>
+          <li><a href="https://iptvuk.store/contact/">Contact IPTV UK</a></li>
+          <li><a href="https://iptvuk.store/faq/">Frequently asked questions</a></li>
+          <li><a href="https://iptvuk.store/iptv-channels/">IPTV channels</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Guides</h3>
+        <ul>
+          <li><a href="https://iptvuk.store/guides/">All setup guides</a></li>
+          <li><a href="https://iptvuk.store/guides/what-is-iptv/">What is IPTV?</a></li>
+          <li><a href="https://iptvuk.store/guides/iptv-setup/">IPTV setup guide</a></li>
+          <li><a href="https://iptvuk.store/guides/xtream-codes/">Xtream Codes explained</a></li>
+          <li><a href="https://iptvuk.store/guides/m3u-playlist/">M3U playlist guide</a></li>
+          <li><a href="https://iptvuk.store/guides/epg/">EPG TV guide explained</a></li>
+          <li><a href="https://iptvuk.store/guides/iptv-internet-speed/">IPTV internet speed guide</a></li>
+          <li><a href="https://iptvuk.store/guides/iptv-vs-sky/">IPTV vs Sky</a></li>
+          <li><a href="https://iptvuk.store/guides/is-iptv-legal-in-the-uk/">Is IPTV legal in the UK?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Devices</h3>
+        <ul>
+          <li><a href="https://iptvuk.store/iptv-devices/">All IPTV devices</a></li>
+          <li><a href="https://iptvuk.store/iptv-devices/firestick/">IPTV on Firestick</a></li>
+          <li><a href="https://iptvuk.store/iptv-devices/android-tv/">IPTV on Android TV</a></li>
+          <li><a href="https://iptvuk.store/iptv-devices/smart-tv/">IPTV on smart TV</a></li>
+          <li><a href="https://iptvuk.store/iptv-devices/samsung-tv/">IPTV on Samsung TV</a></li>
+          <li><a href="https://iptvuk.store/iptv-devices/lg-tv/">IPTV on LG TV</a></li>
+          <li><a href="https://iptvuk.store/iptv-devices/apple-tv/">IPTV on Apple TV</a></li>
+          <li><a href="https://iptvuk.store/iptv-devices/iphone-ipad/">IPTV on iPhone and iPad</a></li>
+          <li><a href="https://iptvuk.store/iptv-devices/windows-mac/">IPTV on Windows and Mac</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Apps and help</h3>
+        <ul>
+          <li><a href="https://iptvuk.store/iptv-apps/">All IPTV apps</a></li>
+          <li><a href="https://iptvuk.store/iptv-apps/tivimate/">TiviMate player</a></li>
+          <li><a href="https://iptvuk.store/iptv-apps/iptv-smarters-pro/">IPTV Smarters Pro</a></li>
+          <li><a href="https://iptvuk.store/iptv-apps/smart-iptv/">Smart IPTV</a></li>
+          <li><a href="https://iptvuk.store/iptv-apps/ibo-player/">IBO Player</a></li>
+          <li><a href="https://iptvuk.store/iptv-apps/xciptv/">XCIPTV player</a></li>
+          <li><a href="https://iptvuk.store/help/">Help centre</a></li>
+          <li><a href="https://iptvuk.store/help/iptv-not-working/">IPTV not working</a></li>
+          <li><a href="https://iptvuk.store/help/iptv-login-problems/">IPTV login problems</a></li>
+          <li><a href="https://iptvuk.store/help/iptv-freezing/">IPTV freezing</a></li>
+          <li><a href="https://iptvuk.store/help/iptv-buffering/">IPTV buffering</a></li>
+          <li><a href="https://iptvuk.store/help/iptv-epg-not-updating/">EPG not updating</a></li>
+          <li><a href="https://iptvuk.store/help/iptv-channels-not-loading/">Channels not loading</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Policies</h3>
+        <ul>
+          <li><a href="https://iptvuk.store/editorial-policy/">Editorial policy</a></li>
+          <li><a href="https://iptvuk.store/dmca-policy/">DMCA policy</a></li>
+          <li><a href="https://iptvuk.store/privacy-policy/">Privacy policy</a></li>
+          <li><a href="https://iptvuk.store/terms-of-service/">Terms of service</a></li>
+          <li><a href="https://iptvuk.store/refund-policy/">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-note">IPTV UK recommends <a href="https://iptvuk.store/">iptvuk.store</a> — for information purposes only.</p>
+  </div>
+</footer>
+</body>
+</html>
